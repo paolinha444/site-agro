@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Força do Campo para a Mesa</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+    body { background: #f0f8f0; color: #333; line-height:1.6; }
+    header { background: linear-gradient(to right, #4CAF50, #81C784); color:white; padding:20px 0; text-align:center; position:sticky; top:0; z-index:1000; }
+    header h1 { font-size:2.2rem; margin-bottom:5px; }
+    nav a { color:white; margin:0 15px; text-decoration:none; font-weight:bold; }
+    nav a:hover { text-decoration:underline; }
+    section { padding:40px 20px; max-width:1000px; margin:auto; }
+    .hero {
+        text-align:center;
+        padding:80px 20px;
+        color:white;
+        background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), 
+                    radial-gradient(circle at center, #4CAF50, #81C784);
+    }
+    .hero h2 { font-size:3rem; margin-bottom:15px; }
+    .hero p { font-size:1.2rem; }
+    .cards { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:20px; }
+    .card { background:white; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); padding:20px; width:250px; text-align:center; transition: transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: translateY(-10px); box-shadow:0 10px 25px rgba(0,0,0,0.2); }
+    .card h3 { margin-bottom:10px; color:#4CAF50; }
+    button { background:#4CAF50; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; transition: background 0.3s; }
+    button:hover { background:#388E3C; }
+    .info-box {
+        margin-top:30px;
+        background:#e8f5e9;
+        border-left:5px solid #4CAF50;
+        padding:20px;
+        border-radius:8px;
+        font-size:1rem;
+        transition:0.3s;
+    }
+    footer { background:#333; color:white; text-align:center; padding:20px 10px; margin-top:20px; }
+</style>…or create a new repository on the command line
+echo "# site-agrinho" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/paolinha444/site-agrinho.git
+git push -u origin main
+…or push an existing repository from the command line
+git remote add origin https://github.com/paolinha444/site-agrinho.git
+git branch -M main
+<body>
+
+<header>
+    <h1>A Força do Campo para a Mesa</h1>
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#contato">Contato</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>A Força do Campo para a Mesa</h2>
+    <p>Produzindo alimentos com tecnologia, sustentabilidade e dedicação.</p>
+</section>
+
+<section id="sobre">
+    <h2>Sobre o Agro</h2>
+    <p>O setor agrícola é a base do setor primário da economia, focado no cultivo da terra para a produção de alimentos, fibras, biocombustíveis e matérias-primas. Ele engloba atividades como plantio, colheita e silvicultura, sendo um pilar fundamental para a segurança alimentar e o desenvolvimento econômico global.</p>
+</section>
+
+<section id="produtos">
+    <h2>Nossos Produtos</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Tratores Modernos</h3>
+            <p>Equipamentos de última geração para tornar o plantio mais eficiente.</p>
+            <button onclick="mostrarInfo('tratores')">Saiba Mais</button>
+        </div>
+        <div class="card">
+            <h3>Drones Agrícolas</h3>
+            <p>Monitoramento aéreo para otimizar a irrigação e o cultivo.</p>
+            <button onclick="mostrarInfo('drones')">Saiba Mais</button>
+        </div>
+        <div class="card">
+            <h3>Sementes Sustentáveis</h3>
+            <p>Variedades resistentes que aumentam a produtividade de forma sustentável.</p>
+            <button onclick="mostrarInfo('sementes')">Saiba Mais</button>
+        </div>
+    </div>
+
+    <div id="infoBox" class="info-box">
+        Clique em "Saiba Mais" para conhecer melhor sobre.
+    </div>
+</section>
+
+<section id="contato">
+    <h2>Contato</h2>
+    <p>Quer saber mais sobre nossas soluções agro? Envie uma mensagem:</p>
+    <form onsubmit="alert('Mensagem enviada!'); return false;">
+        <input type="text" placeholder="Seu nome" required style="padding:10px; margin-bottom:10px; width:100%; border-radius:5px; border:1px solid #ccc;">
+        <input type="email" placeholder="Seu e-mail" required style="padding:10px; margin-bottom:10px; width:100%; border-radius:5px; border:1px solid #ccc;">
+        <textarea placeholder="Sua mensagem" required style="padding:10px; margin-bottom:10px; width:100%; border-radius:5px; border:1px solid #ccc;" rows="4"></textarea>
+        <button type="submit">Enviar</button>
+    </form>
+</section>
+
+<footer>
+    <p>&copy; 2026 A Força do Campo para a Mesa. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+function mostrarInfo(tipo) {
+    const box = document.getElementById("infoBox");
+    if(tipo === "tratores") {
+        box.innerHTML = "<h3>🚜 Tratores Modernos</h3><p>Tratores modernos são veículos agrícolas inteligentes equipados com motores potentes e tecnologia de ponta, como GPS e piloto automático. Eles puxam, empurram e fornecem energia para várias ferramentas. O principal objetivo dessas máquinas é aumentar a produção no campo enquanto economizam combustível, tempo e esforço humano.</p>";
+    } else if(tipo === "drones") {
+        box.innerHTML = "<h3>🚁 Drones Agrícolas</h3><p>Os drones agrícolas são pequenas aeronaves não tripuladas usadas no campo. Eles servem para monitorar a saúde das plantas, mapear terrenos e aplicar defensivos ou fertilizantes com alta precisão. Isso economiza água, protege o trabalhador e reduz custos para o produtor.</p>";
+    } else if(tipo === "sementes") {
+        box.innerHTML = "<h3>🌱 Sementes Sustentáveis</h3><p>Sementes sustentáveis são aquelas produzidas para agredir menos o meio ambiente. Elas exigem menos água e produtos químicos para crescer. Elas servem para proteger o solo, garantir a segurança alimentar e manter a natureza viva.</p>";
+    }
+}
+</script>
+
+</body>
+</html>
